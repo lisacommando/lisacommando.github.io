@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Editor</title>
+  <script src="https://cdn.jsdelivr.net/npm/tinymce@7.6.0/tinymce.min.js" referrerpolicy="origin"></script>
+  <style>
+    :root { --bg: #f5f6f8; --fg: #1f2328; --muted: #6b7280; --card: #fff; --border: #e5e7eb; --accent: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    p.sub { color: var(--muted); margin: 0 0 20px; }
+    .actions { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; align-items: center; }
+    button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #status { color: var(--muted); font-size: .9rem; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 12px; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Text Editor</h1>
+    <p class="sub">A rich text editor built with TinyMCE.</p>
+
+    <textarea id="editor"></textarea>
+
+    <div class="actions">
+      <button class="primary" id="save">Save</button>
+      <button id="show">Show HTML</button>
+      <button id="clear">Clear</button>
+      <span id="status"></span>
+    </div>
+
+    <pre id="output" hidden></pre>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'text-editor-content';
+    const status = document.getElementById('status');
+    const output = document.getElementById('output');
+
+    function loadSaved() {
+      try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
+    }
+    function flash(msg) {
+      status.textContent = msg;
+      setTimeout(() => (status.textContent = ''), 2000);
+    }
+
+    tinymce.init({
+      selector: '#editor',
+      license_key: 'gpl',
+      height: 500,
+      menubar: 'file edit view insert format tools table help',
+      plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table wordcount help autosave',
+      toolbar: 'undo redo | blocks fontsize | bold italic underline strikethrough forecolor backcolor | ' +
+               'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | ' +
+               'link image media table | removeformat code fullscreen preview help',
+      content_style: 'body { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; }',
+      branding: false,
+      promotion: false,
+      setup(editor) {
+        editor.on('init', () => {
+          editor.setContent(loadSaved() || '<h2>Welcome!</h2><p>Start typing here…</p>');
+        });
+        // Ctrl/Cmd+S saves
+        editor.addShortcut('meta+s', 'Save', () => document.getElementById('save').click());
+      }
+    });
+
+    document.getElementById('save').addEventListener('click', () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, tinymce.get('editor').getContent());
+        flash('Saved ✓');
+      } catch { flash('Could not save'); }
+    });
+
+    document.getElementById('show').addEventListener('click', () => {
+      output.textContent = tinymce.get('editor').getContent();
+      output.hidden = !output.hidden;
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      if (confirm('Clear all content?')) {
+        tinymce.get('editor').setContent('');
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        flash('Cleared');
+      }
+    });
+  </script>
+</body>
+</html>
