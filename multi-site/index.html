@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructions to Set Up Multi-Site — Guide for Site Editors</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+            }
+          }
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-semibold text-sm shadow-sm">
+          MS
+        </div>
+        <span class="font-semibold text-slate-900 text-sm sm:text-base tracking-tight">Multi-Site Documentation</span>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <nav aria-label="Section navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#section-site-pages" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">1. Site Pages</a>
+        <a href="#section-global-templates" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">2. Global Templates</a>
+        <a href="#section-navigation" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors">3. Navigation</a>
+      </nav>
+
+      <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+        Squarespace CMS
+      </span>
+    </div>
+  </header>
+
+  <!-- Document Hero Header -->
+  <div class="bg-white border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600 mb-3">
+          For Site Editors
+        </p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slate-900 tracking-tight leading-tight">
+          Instructions to Set Up Multi-Site
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          A step-by-step guide for configuring site pages, dynamic shortcodes, and global templates in Squarespace.
+        </p>
+      </div>
+
+      <!-- Mobile Section Pill Navigation -->
+      <div class="mt-8 flex md:hidden flex-wrap gap-2">
+        <a href="#section-site-pages" class="text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">1. Site Pages</a>
+        <a href="#section-global-templates" class="text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">2. Global Templates</a>
+        <a href="#section-navigation" class="text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">3. Navigation</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14 sm:space-y-20">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: SITE PAGES                                                 -->
+    <!-- ===================================================================== -->
+    <section id="section-site-pages" class="scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-8">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+          1
+        </span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Site Pages</h2>
+          <p class="text-sm text-slate-500">Group individual sites into dropdown folders and define site-specific shortcodes.</p>
+        </div>
+      </div>
+
+      <!-- Steps Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm divide-y divide-slate-100 overflow-hidden">
+
+        <!-- Step 1.1 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            1
+          </div>
+          <div class="space-y-3 flex-1">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              On Squarespace, group the sites by using a Dropdown component.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 text-sm">
+              <span class="text-slate-500 font-medium">Example dropdowns:</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-800 font-medium border border-slate-200/70">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                Site A
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-800 font-medium border border-slate-200/70">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                Site B
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1.2 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            2
+          </div>
+          <div class="space-y-2.5 flex-1">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              On <span class="text-slate-900 font-semibold">Site A</span>, add a <span class="text-slate-900 font-semibold">Home</span> page.
+            </p>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 text-sm text-slate-700 flex flex-wrap items-center gap-1.5">
+              <span>On this page, click</span>
+              <kbd class="px-2 py-0.5 text-xs font-mono font-medium bg-white border border-slate-200 rounded-md shadow-2xs text-slate-800">Settings</kbd>
+              <span class="text-slate-400">&rsaquo;</span>
+              <kbd class="px-2 py-0.5 text-xs font-mono font-medium bg-white border border-slate-200 rounded-md shadow-2xs text-slate-800">Advanced</kbd>
+              <span class="text-slate-400">&rsaquo;</span>
+              <kbd class="px-2 py-0.5 text-xs font-mono font-medium bg-white border border-slate-200 rounded-md shadow-2xs text-slate-800">Choose page layout</kbd>
+              <span>, and select</span>
+              <span class="font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">"Site A Homepage"</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1.3 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            3
+          </div>
+          <div class="space-y-2.5 flex-1">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              On <span class="text-slate-900 font-semibold">Site A</span>, create an internal page—for example, <span class="text-slate-900 font-semibold">"About Us"</span>.
+            </p>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 text-sm text-slate-700 flex flex-wrap items-center gap-1.5">
+              <span>On Site A's "About Us" page settings, go to</span>
+              <kbd class="px-2 py-0.5 text-xs font-mono font-medium bg-white border border-slate-200 rounded-md shadow-2xs text-slate-800">Advanced</kbd>
+              <span class="text-slate-400">&rsaquo;</span>
+              <kbd class="px-2 py-0.5 text-xs font-mono font-medium bg-white border border-slate-200 rounded-md shadow-2xs text-slate-800">Choose page layout</kbd>
+              <span>, and select</span>
+              <span class="font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">"Site A Internal Page"</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 1.4 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            4
+          </div>
+          <div class="space-y-3 flex-1">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              On both <span class="text-slate-900 font-semibold">Site A</span> and <span class="text-slate-900 font-semibold">Site B</span>, add a page titled <code class="font-mono text-sm bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded-md border border-slate-200">SiteContent</code> to house the shortcodes and values:
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Ensure the URL slug is <code class="font-mono text-xs bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded border border-slate-200">sitecontent</code>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                <span>
+                  Set the <code class="font-mono text-xs bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded border border-slate-200">SiteContent</code> page SEO to hidden: go to <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-200 rounded">Settings</kbd> &rsaquo; <kbd class="px-1.5 py-0.5 text-xs font-mono bg-slate-100 border border-slate-200 rounded">SEO</kbd> &rsaquo; <span class="font-semibold text-slate-900">Hide Page from Search Results</span> (turn it <span class="inline-block px-1.5 py-0.2 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded">ON</span>).
+                </span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Add the shortcodes and corresponding values to the <code class="font-mono text-xs bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded border border-slate-200">SiteContent</code> page.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side SiteContent Data Cards -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Site A Data Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm flex flex-col overflow-hidden">
+          <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+              <h3 class="font-semibold text-sm tracking-wide">Example SiteContent Data for Site A</h3>
+            </div>
+            <button
+              type="button"
+              onclick="copyCodeBlock('site-a-data', 'Site A data copied to clipboard!')"
+              class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/25 text-white transition-colors cursor-pointer"
+              aria-label="Copy Site A SiteContent data"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copy All
+            </button>
+          </div>
+          <div class="p-5 bg-slate-950 text-slate-200 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto flex-1">
+<pre id="site-a-data" class="whitespace-pre"><span class="text-indigo-400">[Business Name]</span> Site A Credit Union
+<span class="text-indigo-400">[Office Street]</span> 326 Redwood Path
+<span class="text-indigo-400">[Office City]</span> Tampa
+<span class="text-indigo-400">[Office State]</span> FL
+<span class="text-indigo-400">[Office Zipcode]</span> 33633
+<span class="text-indigo-400">[Phone Number]</span> (813) 267-1914
+<span class="text-indigo-400">[Routing Number]</span> 877520120
+<span class="text-indigo-400">[CustomShortcode]</span> Custom data for Site A</pre>
+          </div>
+        </div>
+
+        <!-- Site B Data Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm flex flex-col overflow-hidden">
+          <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+              <h3 class="font-semibold text-sm tracking-wide">Example SiteContent Data for Site B</h3>
+            </div>
+            <button
+              type="button"
+              onclick="copyCodeBlock('site-b-data', 'Site B data copied to clipboard!')"
+              class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 active:bg-white/25 text-white transition-colors cursor-pointer"
+              aria-label="Copy Site B SiteContent data"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copy All
+            </button>
+          </div>
+          <div class="p-5 bg-slate-950 text-slate-200 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto flex-1">
+<pre id="site-b-data" class="whitespace-pre"><span class="text-teal-400">[Business Name]</span> Site B Credit Union
+<span class="text-teal-400">[Office Street]</span> 4100 Hollywood Blvd, Ste 2
+<span class="text-teal-400">[Office City]</span> Hollywood
+<span class="text-teal-400">[Office State]</span> FL
+<span class="text-teal-400">[Office Zipcode]</span> 33021
+<span class="text-teal-400">[Phone Number]</span> 8002324567
+<span class="text-teal-400">[Routing Number]</span> 230585770
+<span class="text-teal-400">[CustomShortcode]</span> Custom data for Site B</pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: GLOBAL TEMPLATES                                           -->
+    <!-- ===================================================================== -->
+    <section id="section-global-templates" class="scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-8">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+          2
+        </span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Global Templates</h2>
+          <p class="text-sm text-slate-500">Build reusable page templates once and inject dynamic site data anywhere.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm divide-y divide-slate-100 overflow-hidden">
+
+        <!-- Step 2.1 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            1
+          </div>
+          <div class="space-y-2 flex-1">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              On Squarespace, create another dropdown called <span class="text-slate-900 font-semibold">"Global Templates"</span> (or <span class="text-slate-900 font-semibold">"Global Template"</span>).
+            </p>
+            <p class="text-sm text-slate-600">
+              This is where all shared page templates are stored (for example, <span class="font-medium text-slate-800">"About Us"</span> and <span class="font-medium text-slate-800">"Contact Us"</span>).
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2.2 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            2
+          </div>
+          <div class="space-y-4 flex-1 min-w-0">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              Create an <span class="text-slate-900 font-semibold">"About Us"</span> page inside <span class="text-slate-900 font-semibold">Global Templates</span> and edit the slug to <code class="font-mono text-sm bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded-md border border-slate-200">about-us-global</code>. Add the "About Us" content using shortcodes:
+            </p>
+
+            <!-- Interactive Global Template Callout Box -->
+            <div class="rounded-2xl border border-indigo-200/80 bg-gradient-to-b from-indigo-50/60 to-white overflow-hidden shadow-2xs">
+              <!-- Toolbar with Live Preview Toggle -->
+              <div class="px-4 sm:px-5 py-3 bg-indigo-50/90 border-b border-indigo-200/70 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-indigo-800">Template Content Example</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <!-- Mode Switcher Pills -->
+                  <div class="inline-flex rounded-lg bg-white p-0.5 border border-indigo-200/80 shadow-2xs" role="group" aria-label="Preview template mode">
+                    <button
+                      type="button"
+                      id="btn-mode-template"
+                      onclick="setTemplatePreview('template')"
+                      class="px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-600 text-white transition-colors cursor-pointer"
+                    >
+                      Raw Shortcodes
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-mode-siteA"
+                      onclick="setTemplatePreview('siteA')"
+                      class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                    >
+                      Preview: Site A
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-mode-siteB"
+                      onclick="setTemplatePreview('siteB')"
+                      class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                    >
+                      Preview: Site B
+                    </button>
+                  </div>
+
+                  <!-- Copy Template Button -->
+                  <button
+                    type="button"
+                    onclick="copyTemplateContent()"
+                    class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+                    title="Copy template text"
+                  >
+                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Callout Body -->
+              <div id="template-preview-body" class="p-5 sm:p-6 space-y-3 text-slate-800">
+                <!-- Populated dynamically via JS (defaults to Raw Shortcodes) -->
+              </div>
+            </div>
+
+            <!-- Squarespace Editor Screenshot Frame -->
+            <figure class="rounded-2xl border border-slate-200/90 bg-slate-50 shadow-sm overflow-hidden">
+              <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-xs font-semibold tracking-wide text-slate-600">Squarespace Page Editor</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">about-us-global</span>
+              </div>
+              <div class="bg-white p-2 sm:p-3">
+                <img
+                  src="./img/about-us-global-screenshot.png"
+                  alt="Squarespace Editor View showing About Us page under Global Template with shortcodes in place"
+                  class="w-full h-auto rounded-xl border border-slate-100 block"
+                  onerror="this.onerror=null; this.src='https://placehold.co/960x300/f8fafc/334155?text=Squarespace+Editor+View+(about-us-global-screenshot.png)';"
+                />
+              </div>
+              <figcaption class="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 text-xs text-slate-500 text-center">
+                Squarespace Editor View: <strong>About Us</strong> page under <strong>Global Template</strong> showing shortcodes in place
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Step 2.3 -->
+        <div class="p-6 sm:p-8 flex gap-4 sm:gap-5">
+          <div class="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center text-xs font-bold mt-0.5">
+            3
+          </div>
+          <div class="space-y-4 flex-1 min-w-0">
+            <p class="text-slate-800 text-base leading-relaxed font-medium">
+              To apply this template to <span class="text-slate-900 font-semibold">Site A</span>:
+            </p>
+            <ol class="space-y-3 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">a</span>
+                <span>Go to <kbd class="px-2 py-0.5 text-xs font-mono bg-slate-100 border border-slate-200 rounded">Site A</kbd> &rsaquo; <kbd class="px-2 py-0.5 text-xs font-mono bg-slate-100 border border-slate-200 rounded">About Us</kbd>.</span>
+              </li>
+              <li class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center shrink-0">b</span>
+                  <span>Add a Code Block and insert the shortcode:</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-xs">
+                  <code id="global-copy-shortcode">&lt;copy slug="about-us-global"&gt;</code>
+                  <button
+                    type="button"
+                    onclick="copyCodeBlock('global-copy-shortcode', 'Shortcode copied to clipboard!')"
+                    class="ml-1 p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    aria-label="Copy shortcode"
+                    title="Copy shortcode"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Squarespace Code Block Screenshot Frame -->
+            <figure class="max-w-lg rounded-2xl border border-slate-200/90 bg-slate-50 shadow-sm overflow-hidden">
+              <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-xs font-semibold tracking-wide text-slate-600">Squarespace Code Block Settings</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">HTML Mode</span>
+              </div>
+              <div class="bg-white p-2 sm:p-3">
+                <img
+                  src="./img/squarespace-codeblock-shortcode.png"
+                  alt="Squarespace Code Block Settings showing Mode set to HTML, Display Source Code toggled off, and the copy slug shortcode"
+                  class="w-full h-auto rounded-xl border border-slate-100 block"
+                  onerror="this.onerror=null; this.src='https://placehold.co/540x230/f8fafc/334155?text=Squarespace+Code+Block+(squarespace-codeblock-shortcode.png)';"
+                />
+              </div>
+              <figcaption class="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 text-xs text-slate-500 text-center">
+                Squarespace Code Block Settings: <strong>Mode</strong> set to <strong>HTML</strong>, <strong>Display Source Code</strong> toggled off, containing <code class="font-mono text-slate-700">&lt;copy slug="about-us-global"&gt;</code>.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: SQUARESPACE NAVIGATION                                     -->
+    <!-- ===================================================================== -->
+    <section id="section-navigation" class="scroll-mt-24">
+      <div class="flex items-center gap-3.5 mb-8">
+        <span class="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+          3
+        </span>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Squarespace Navigation</h2>
+          <p class="text-sm text-slate-500">Reference structure for your Pages panel inside Squarespace.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+        <p class="text-slate-700 text-base leading-relaxed">
+          This is how the page hierarchy should appear in the Squarespace navigation panel on the admin side:
+        </p>
+
+        <!-- Framed Screenshot + Concise Callout Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Framed Squarespace Admin Screenshot -->
+          <div class="lg:col-span-6 flex justify-center">
+            <figure class="w-full max-w-sm bg-slate-50 rounded-2xl border border-slate-200/90 shadow-md overflow-hidden">
+              <!-- Browser / Panel Top Bar -->
+              <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-xs font-semibold tracking-wide text-slate-600">Squarespace Pages Panel</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">Admin UI</span>
+              </div>
+
+              <!-- Uploaded Screenshot -->
+              <div class="bg-white p-2 sm:p-3 flex justify-center">
+                <img
+                  src="./img/squarespace-navigation-screenshot.png"
+                  alt="Squarespace Admin Navigation Panel showing Not Linked, Homepage, Site A, Site B, and Global Template folders"
+                  class="w-full h-auto rounded-xl border border-slate-100 block"
+                  onerror="this.onerror=null; this.src='https://placehold.co/380x760/f8fafc/334155?text=Squarespace+Pages+Panel+(image_1c5d00.png)';"
+                />
+              </div>
+
+              <figcaption class="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 text-xs text-slate-500 text-center">
+                Squarespace <strong>Not Linked</strong> navigation tree organization
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Right Column: Concise Callout Notes -->
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              Key Hierarchy Notes
+            </h3>
+
+            <!-- Callout 1: Not Linked Section -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                1
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-semibold text-slate-900 text-sm">Not Linked Section</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  All multi-site folders and standalone root pages (such as the root <strong>Homepage</strong>) live under <strong>Not Linked</strong> so they do not automatically clutter a shared top header bar.
+                </p>
+              </div>
+            </div>
+
+            <!-- Callout 2: Site A & Site B Dropdown Folders -->
+            <div class="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200/70 flex items-start gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                2
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-semibold text-slate-900 text-sm">Site A &amp; Site B Dropdown Folders</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Each site has its own dropdown folder containing its individual pages: <strong>Homepage</strong>, <strong>SiteContent</strong> (for site-specific shortcode variables), <strong>About Us</strong>, and <strong>Contact Us</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Callout 3: Global Template Folder -->
+            <div class="p-4 rounded-xl bg-purple-50/50 border border-purple-200/70 flex items-start gap-3.5">
+              <div class="w-7 h-7 rounded-lg bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                3
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-semibold text-slate-900 text-sm">Global Template Folder</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Placed at the bottom of the list, the <strong>Global Template</strong> dropdown stores master layouts (<strong>About Us</strong>, <strong>Contact Us</strong>) referenced via <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-purple-200 text-purple-900">&lt;copy slug="..."&gt;</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>Instructions to Set Up Multi-Site &bull; Editor Reference Documentation</p>
+      <a href="#" class="text-indigo-600 hover:text-indigo-700 font-medium transition-colors">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    /**
+     * Site configuration data used for the live Global Template preview toggle.
+     */
+    const SITE_DATA = {
+      siteA: {
+        businessName: 'Site A Credit Union',
+        street: '326 Redwood Path',
+        city: 'Tampa',
+        state: 'FL',
+        zip: '33633',
+        phone: '(813) 267-1914',
+        routing: '877520120'
+      },
+      siteB: {
+        businessName: 'Site B Credit Union',
+        street: '4100 Hollywood Blvd, Ste 2',
+        city: 'Hollywood',
+        state: 'FL',
+        zip: '33021',
+        phone: '8002324567',
+        routing: '230585770'
+      }
+    };
+
+    const LOREM_PARAGRAPH =
+      'Global lorem ipsum dolor sit amet consectetur adipiscing elit penatibus congue, donec ultricies cum laoreet ut a enim non, curabitur eros faucibus vestibulum scelerisque porttitor vulputate aenean. Platea feugiat vitae gravida integer cursus non elementum ligula, potenti facilisis pulvinar tellus.';
+
+    let currentPreviewMode = 'template';
+    let toastTimeout = null;
+
+    /**
+     * Displays a subtle floating toast message when text is copied.
+     * @param {string} message - Message to show inside the toast.
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    /**
+     * Copies plain text to the clipboard using document.execCommand('copy')
+     * for reliable compatibility inside sandboxed iframes.
+     * @param {string} text - Text string to copy.
+     * @param {string} successMessage - Toast notification text.
+     */
+    function copyPlainText(text, successMessage = 'Copied to clipboard!') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (successful) {
+          showToast(successMessage);
+        }
+      } catch (err) {
+        console.error('Failed to copy text:', err);
+      }
+    }
+
+    /**
+     * Reads textContent from a DOM element by ID and copies it.
+     * @param {string} elementId - Target element ID.
+     * @param {string} successMessage - Toast notification text.
+     */
+    function copyCodeBlock(elementId, successMessage) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      copyPlainText(el.textContent.trim(), successMessage);
+    }
+
+    /**
+     * Copies the currently active Global Template view (either raw shortcodes or rendered preview).
+     */
+    function copyTemplateContent() {
+      if (currentPreviewMode === 'template') {
+        const rawText = [
+          'About Us [Business Name]',
+          LOREM_PARAGRAPH,
+          'Office Address: [Office Street], [Office City], [Office State] [Office Zipcode]',
+          'Phone: [Phone Number]',
+          'Routing Number: [Routing Number]'
+        ].join('\n\n');
+        copyPlainText(rawText, 'Template shortcodes copied!');
+      } else {
+        const d = SITE_DATA[currentPreviewMode];
+        const renderedText = [
+          `About Us ${d.businessName}`,
+          LOREM_PARAGRAPH,
+          `Office Address: ${d.street}, ${d.city}, ${d.state} ${d.zip}`,
+          `Phone: ${d.phone}`,
+          `Routing Number: ${d.routing}`
+        ].join('\n\n');
+        copyPlainText(renderedText, `Rendered ${d.businessName} text copied!`);
+      }
+    }
+
+    /**
+     * Updates the Global Template example box between Raw Shortcodes, Site A, and Site B.
+     * @param {'template' | 'siteA' | 'siteB'} mode
+     */
+    function setTemplatePreview(mode) {
+      currentPreviewMode = mode;
+      const container = document.getElementById('template-preview-body');
+      const modes = ['template', 'siteA', 'siteB'];
+
+      // Update active button styles
+      modes.forEach((m) => {
+        const btn = document.getElementById(`btn-mode-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-600 text-white transition-colors cursor-pointer';
+        } else {
+          btn.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition-colors cursor-pointer';
+        }
+      });
+
+      if (!container) return;
+
+      if (mode === 'template') {
+        container.innerHTML = `
+          <h4 class="text-lg font-bold text-slate-900">
+            About Us <span class="font-mono text-sm font-semibold text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Business Name]</span>
+          </h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${LOREM_PARAGRAPH}
+          </p>
+          <div class="pt-2 space-y-1.5 text-sm text-slate-700 border-t border-slate-200/70">
+            <p>
+              <span class="font-semibold text-slate-900">Office Address:</span>
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Office Street]</span>,
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Office City]</span>,
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Office State]</span>
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Office Zipcode]</span>
+            </p>
+            <p>
+              <span class="font-semibold text-slate-900">Phone:</span>
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Phone Number]</span>
+            </p>
+            <p>
+              <span class="font-semibold text-slate-900">Routing Number:</span>
+              <span class="font-mono text-xs sm:text-sm text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded">[Routing Number]</span>
+            </p>
+          </div>
+        `;
+      } else {
+        const d = SITE_DATA[mode];
+        const badgeColor = mode === 'siteA'
+          ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+          : 'bg-teal-100 text-teal-800 border-teal-200';
+
+        container.innerHTML = `
+          <h4 class="text-lg font-bold text-slate-900">
+            About Us <span class="px-1.5 py-0.5 rounded border ${badgeColor}">${d.businessName}</span>
+          </h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${LOREM_PARAGRAPH}
+          </p>
+          <div class="pt-2 space-y-1.5 text-sm text-slate-700 border-t border-slate-200/70">
+            <p>
+              <span class="font-semibold text-slate-900">Office Address:</span>
+              <span class="font-medium text-slate-900">${d.street}, ${d.city}, ${d.state} ${d.zip}</span>
+            </p>
+            <p>
+              <span class="font-semibold text-slate-900">Phone:</span>
+              <span class="font-medium text-slate-900">${d.phone}</span>
+            </p>
+            <p>
+              <span class="font-semibold text-slate-900">Routing Number:</span>
+              <span class="font-medium text-slate-900">${d.routing}</span>
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    // Initialize default template preview on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTemplatePreview('template');
+    });
+  </script>
+</body>
+</html>
